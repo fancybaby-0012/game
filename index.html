@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CatWhack 猫猫拳</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="phone-frame" aria-label="CatWhack 游戏界面">
+        <header class="status-bar" aria-hidden="true">
+          <div class="status-bar__dots">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <p class="status-bar__time">9:11 AM</p>
+          <div class="status-bar__icons">
+            <span class="status-bar__signal">⌁</span>
+            <span>100%</span>
+            <span class="status-bar__battery"></span>
+          </div>
+        </header>
+
+        <div class="screen-stack">
+          <section class="screen home-screen is-active" data-screen="home">
+            <img
+              class="deco-sparkle deco-sparkle--top"
+              src="./页面照片-素材/sparkle.png"
+              alt=""
+              aria-hidden="true"
+            />
+            <img
+              class="deco-sparkle deco-sparkle--bottom"
+              src="./页面照片-素材/sparkle.png"
+              alt=""
+              aria-hidden="true"
+            />
+            <img
+              class="deco-paw deco-paw--left"
+              src="./页面照片-素材/paw-print.png"
+              alt=""
+              aria-hidden="true"
+            />
+
+            <section class="top-strip" aria-label="游戏信息">
+              <div class="info-cluster">
+                <div class="glass-pill resource-pill">
+                  <img
+                    class="resource-pill__icon"
+                    src="./页面照片-素材/fish-single.png"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  <strong data-stat="fish">2,850</strong>
+                </div>
+                <p class="info-cluster__label">鱼干数量</p>
+              </div>
+
+              <div class="info-cluster info-cluster--center">
+                <div class="glass-pill best-pill">
+                  <span>最高关卡:</span>
+                  <strong data-stat="best-level">88</strong>
+                </div>
+              </div>
+
+              <button class="settings-badge" type="button" aria-label="设置">
+                <span class="settings-badge__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" role="presentation">
+                    <path
+                      d="m10.8 2 1-.5 1 .5 1.2 2.2 2.4.8 2.4-.6.8.8-.5 2.5 1.3 2 2.2 1v1l-2.2 1-1.3 2 .5 2.5-.8.8-2.4-.6-2.4.8L12.8 22l-1 .5-1-.5-1.2-2.2-2.4-.8-2.4.6-.8-.8.5-2.5-1.3-2-2.2-1v-1l2.2-1 1.3-2-.5-2.5.8-.8 2.4.6 2.4-.8L10.8 2Z"
+                      fill="currentColor"
+                    />
+                    <circle cx="12" cy="12" r="3.6" fill="#f5fff8" />
+                  </svg>
+                </span>
+                <span class="settings-badge__label">设置</span>
+              </button>
+            </section>
+
+            <section class="hero-panel" aria-label="品牌展示">
+              <img
+                class="hero-logo"
+                src="./页面图片/素材/抠图成品/logo-tight.png"
+                alt="CatWhack 猫猫拳"
+              />
+
+              <div class="hero-stage">
+                <div class="hero-stage__ground" aria-hidden="true"></div>
+
+                <img
+                  class="hero-warehouse"
+                  src="./页面图片/素材/抠图成品/仓库-抠图.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <img
+                  class="hero-fishpile hero-fishpile--inside"
+                  src="./页面照片-素材/fish-pile.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <img
+                  class="hero-fishpile hero-fishpile--front"
+                  src="./页面照片-素材/fish-pile.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <img
+                  class="hero-fish hero-fish--left"
+                  src="./页面照片-素材/fish-single.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <img
+                  class="hero-fish hero-fish--right"
+                  src="./页面照片-素材/fish-single.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <img
+                  class="hero-fish hero-fish--bottom"
+                  src="./页面照片-素材/fish-single.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <img
+                  class="hero-mascot"
+                  src="./页面图片/素材/抠图成品/挥爪-抠图.png"
+                  alt="挥爪欢迎的猫咪角色"
+                />
+              </div>
+            </section>
+
+            <section class="cta-stack" aria-label="首页操作">
+              <button class="cta-button cta-button--primary" type="button" data-enter-game>
+                <span class="cta-button__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" role="presentation">
+                    <path
+                      d="M5 12a1.8 1.8 0 0 1 1.8-1.8h5.4V6.4a1.2 1.2 0 0 1 2-.9l5.4 5.1a1.8 1.8 0 0 1 0 2.7l-5.4 5.1a1.2 1.2 0 0 1-2-.9v-3.8H6.8A1.8 1.8 0 0 1 5 12Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </span>
+                <span>开始游戏</span>
+              </button>
+
+              <button class="cta-button cta-button--secondary" type="button">
+                <span class="cta-button__badge" aria-hidden="true">喵</span>
+                <span>猫咪图鉴</span>
+              </button>
+            </section>
+          </section>
+
+          <section class="screen game-screen" data-screen="game" hidden aria-label="CatWhack 游戏关卡">
+            <img
+              class="game-confetti game-confetti--left"
+              src="./页面照片-素材/confetti.png"
+              alt=""
+              aria-hidden="true"
+            />
+            <img
+              class="game-confetti game-confetti--right"
+              src="./页面照片-素材/confetti.png"
+              alt=""
+              aria-hidden="true"
+            />
+
+            <section class="game-topbar" aria-label="游戏顶部信息">
+              <button class="round-icon round-icon--ghost" type="button" data-exit-game aria-label="返回首页">
+                <svg viewBox="0 0 24 24" role="presentation">
+                  <path
+                    d="M14.8 5.2 8 12l6.8 6.8"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.8"
+                  />
+                </svg>
+              </button>
+
+              <div class="game-topbar__cluster">
+                <div class="glass-pill time-pill time-pill--compact" data-time-pill>
+                  <span>倒计时</span>
+                  <strong data-stat="time">30</strong>
+                </div>
+                <div class="glass-pill score-pill score-pill--compact">
+                  <span>得分</span>
+                  <strong data-stat="score">0</strong>
+                  <small data-stat="goal-score">/30</small>
+                </div>
+                <div class="glass-pill resource-pill resource-pill--compact">
+                  <img
+                    class="resource-pill__icon"
+                    src="./页面照片-素材/fish-single.png"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  <strong data-stat="fish">2,850</strong>
+                </div>
+              </div>
+
+              <button class="round-icon round-icon--pause" type="button" data-pause aria-label="暂停游戏">
+                <svg viewBox="0 0 24 24" role="presentation" aria-hidden="true">
+                  <path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor" />
+                </svg>
+                <span data-pause-label>暂停</span>
+              </button>
+            </section>
+
+            <section class="board-area" aria-label="游戏棋盘">
+              <div class="board-backdrop" aria-hidden="true"></div>
+
+                                          <div class="board" role="group" aria-label="打地鼠棋盘">
+                <div class="board-slot">
+                  <button class="board-target is-empty" type="button" data-target="empty" aria-label="地洞">
+                    <span class="burrow" aria-hidden="true">
+                      <span class="burrow__mound"></span>
+                      <span class="burrow__shadow"></span>
+                      <span class="burrow__hole"></span>
+                      <span class="burrow__rim"></span>
+                    </span>
+                    <span class="board-target__shine" aria-hidden="true"></span>
+                    <span class="board-target__character" aria-hidden="true">
+                      <img class="board-target__hamster" src="./页面图片/d688e49d84cc315aea2ae930d705438e-抠图.png" alt="" />
+                      <span class="board-cat" aria-hidden="true">
+                        <span class="board-cat__ear board-cat__ear--left"></span>
+                        <span class="board-cat__ear board-cat__ear--right"></span>
+                        <span class="board-cat__head">
+                          <span class="board-cat__eye board-cat__eye--left"></span>
+                          <span class="board-cat__eye board-cat__eye--right"></span>
+                          <span class="board-cat__muzzle"></span>
+                          <span class="board-cat__nose"></span>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="armor-meter" aria-hidden="true">
+                      <span class="armor-pip is-active"></span>
+                      <span class="armor-pip is-active"></span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="board-slot">
+                  <button class="board-target is-empty" type="button" data-target="empty" aria-label="地洞">
+                    <span class="burrow" aria-hidden="true">
+                      <span class="burrow__mound"></span>
+                      <span class="burrow__shadow"></span>
+                      <span class="burrow__hole"></span>
+                      <span class="burrow__rim"></span>
+                    </span>
+                    <span class="board-target__shine" aria-hidden="true"></span>
+                    <span class="board-target__character" aria-hidden="true">
+                      <img class="board-target__hamster" src="./页面图片/d688e49d84cc315aea2ae930d705438e-抠图.png" alt="" />
+                      <span class="board-cat" aria-hidden="true">
+                        <span class="board-cat__ear board-cat__ear--left"></span>
+                        <span class="board-cat__ear board-cat__ear--right"></span>
+                        <span class="board-cat__head">
+                          <span class="board-cat__eye board-cat__eye--left"></span>
+                          <span class="board-cat__eye board-cat__eye--right"></span>
+                          <span class="board-cat__muzzle"></span>
+                          <span class="board-cat__nose"></span>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="armor-meter" aria-hidden="true">
+                      <span class="armor-pip is-active"></span>
+                      <span class="armor-pip is-active"></span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="board-slot">
+                  <button class="board-target is-empty" type="button" data-target="empty" aria-label="地洞">
+                    <span class="burrow" aria-hidden="true">
+                      <span class="burrow__mound"></span>
+                      <span class="burrow__shadow"></span>
+                      <span class="burrow__hole"></span>
+                      <span class="burrow__rim"></span>
+                    </span>
+                    <span class="board-target__shine" aria-hidden="true"></span>
+                    <span class="board-target__character" aria-hidden="true">
+                      <img class="board-target__hamster" src="./页面图片/d688e49d84cc315aea2ae930d705438e-抠图.png" alt="" />
+                      <span class="board-cat" aria-hidden="true">
+                        <span class="board-cat__ear board-cat__ear--left"></span>
+                        <span class="board-cat__ear board-cat__ear--right"></span>
+                        <span class="board-cat__head">
+                          <span class="board-cat__eye board-cat__eye--left"></span>
+                          <span class="board-cat__eye board-cat__eye--right"></span>
+                          <span class="board-cat__muzzle"></span>
+                          <span class="board-cat__nose"></span>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="armor-meter" aria-hidden="true">
+                      <span class="armor-pip is-active"></span>
+                      <span class="armor-pip is-active"></span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="board-slot">
+                  <button class="board-target is-empty" type="button" data-target="empty" aria-label="地洞">
+                    <span class="burrow" aria-hidden="true">
+                      <span class="burrow__mound"></span>
+                      <span class="burrow__shadow"></span>
+                      <span class="burrow__hole"></span>
+                      <span class="burrow__rim"></span>
+                    </span>
+                    <span class="board-target__shine" aria-hidden="true"></span>
+                    <span class="board-target__character" aria-hidden="true">
+                      <img class="board-target__hamster" src="./页面图片/d688e49d84cc315aea2ae930d705438e-抠图.png" alt="" />
+                      <span class="board-cat" aria-hidden="true">
+                        <span class="board-cat__ear board-cat__ear--left"></span>
+                        <span class="board-cat__ear board-cat__ear--right"></span>
+                        <span class="board-cat__head">
+                          <span class="board-cat__eye board-cat__eye--left"></span>
+                          <span class="board-cat__eye board-cat__eye--right"></span>
+                          <span class="board-cat__muzzle"></span>
+                          <span class="board-cat__nose"></span>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="armor-meter" aria-hidden="true">
+                      <span class="armor-pip is-active"></span>
+                      <span class="armor-pip is-active"></span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="board-slot">
+                  <button class="board-target is-empty" type="button" data-target="empty" aria-label="地洞">
+                    <span class="burrow" aria-hidden="true">
+                      <span class="burrow__mound"></span>
+                      <span class="burrow__shadow"></span>
+                      <span class="burrow__hole"></span>
+                      <span class="burrow__rim"></span>
+                    </span>
+                    <span class="board-target__shine" aria-hidden="true"></span>
+                    <span class="board-target__character" aria-hidden="true">
+                      <img class="board-target__hamster" src="./页面图片/d688e49d84cc315aea2ae930d705438e-抠图.png" alt="" />
+                      <span class="board-cat" aria-hidden="true">
+                        <span class="board-cat__ear board-cat__ear--left"></span>
+                        <span class="board-cat__ear board-cat__ear--right"></span>
+                        <span class="board-cat__head">
+                          <span class="board-cat__eye board-cat__eye--left"></span>
+                          <span class="board-cat__eye board-cat__eye--right"></span>
+                          <span class="board-cat__muzzle"></span>
+                          <span class="board-cat__nose"></span>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="armor-meter" aria-hidden="true">
+                      <span class="armor-pip is-active"></span>
+                      <span class="armor-pip is-active"></span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="board-slot">
+                  <button class="board-target is-empty" type="button" data-target="empty" aria-label="地洞">
+                    <span class="burrow" aria-hidden="true">
+                      <span class="burrow__mound"></span>
+                      <span class="burrow__shadow"></span>
+                      <span class="burrow__hole"></span>
+                      <span class="burrow__rim"></span>
+                    </span>
+                    <span class="board-target__shine" aria-hidden="true"></span>
+                    <span class="board-target__character" aria-hidden="true">
+                      <img class="board-target__hamster" src="./页面图片/d688e49d84cc315aea2ae930d705438e-抠图.png" alt="" />
+                      <span class="board-cat" aria-hidden="true">
+                        <span class="board-cat__ear board-cat__ear--left"></span>
+                        <span class="board-cat__ear board-cat__ear--right"></span>
+                        <span class="board-cat__head">
+                          <span class="board-cat__eye board-cat__eye--left"></span>
+                          <span class="board-cat__eye board-cat__eye--right"></span>
+                          <span class="board-cat__muzzle"></span>
+                          <span class="board-cat__nose"></span>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="armor-meter" aria-hidden="true">
+                      <span class="armor-pip is-active"></span>
+                      <span class="armor-pip is-active"></span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="board-slot">
+                  <button class="board-target is-empty" type="button" data-target="empty" aria-label="地洞">
+                    <span class="burrow" aria-hidden="true">
+                      <span class="burrow__mound"></span>
+                      <span class="burrow__shadow"></span>
+                      <span class="burrow__hole"></span>
+                      <span class="burrow__rim"></span>
+                    </span>
+                    <span class="board-target__shine" aria-hidden="true"></span>
+                    <span class="board-target__character" aria-hidden="true">
+                      <img class="board-target__hamster" src="./页面图片/d688e49d84cc315aea2ae930d705438e-抠图.png" alt="" />
+                      <span class="board-cat" aria-hidden="true">
+                        <span class="board-cat__ear board-cat__ear--left"></span>
+                        <span class="board-cat__ear board-cat__ear--right"></span>
+                        <span class="board-cat__head">
+                          <span class="board-cat__eye board-cat__eye--left"></span>
+                          <span class="board-cat__eye board-cat__eye--right"></span>
+                          <span class="board-cat__muzzle"></span>
+                          <span class="board-cat__nose"></span>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="armor-meter" aria-hidden="true">
+                      <span class="armor-pip is-active"></span>
+                      <span class="armor-pip is-active"></span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="board-slot">
+                  <button class="board-target is-empty" type="button" data-target="empty" aria-label="地洞">
+                    <span class="burrow" aria-hidden="true">
+                      <span class="burrow__mound"></span>
+                      <span class="burrow__shadow"></span>
+                      <span class="burrow__hole"></span>
+                      <span class="burrow__rim"></span>
+                    </span>
+                    <span class="board-target__shine" aria-hidden="true"></span>
+                    <span class="board-target__character" aria-hidden="true">
+                      <img class="board-target__hamster" src="./页面图片/d688e49d84cc315aea2ae930d705438e-抠图.png" alt="" />
+                      <span class="board-cat" aria-hidden="true">
+                        <span class="board-cat__ear board-cat__ear--left"></span>
+                        <span class="board-cat__ear board-cat__ear--right"></span>
+                        <span class="board-cat__head">
+                          <span class="board-cat__eye board-cat__eye--left"></span>
+                          <span class="board-cat__eye board-cat__eye--right"></span>
+                          <span class="board-cat__muzzle"></span>
+                          <span class="board-cat__nose"></span>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="armor-meter" aria-hidden="true">
+                      <span class="armor-pip is-active"></span>
+                      <span class="armor-pip is-active"></span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="board-slot">
+                  <button class="board-target is-empty" type="button" data-target="empty" aria-label="地洞">
+                    <span class="burrow" aria-hidden="true">
+                      <span class="burrow__mound"></span>
+                      <span class="burrow__shadow"></span>
+                      <span class="burrow__hole"></span>
+                      <span class="burrow__rim"></span>
+                    </span>
+                    <span class="board-target__shine" aria-hidden="true"></span>
+                    <span class="board-target__character" aria-hidden="true">
+                      <img class="board-target__hamster" src="./页面图片/d688e49d84cc315aea2ae930d705438e-抠图.png" alt="" />
+                      <span class="board-cat" aria-hidden="true">
+                        <span class="board-cat__ear board-cat__ear--left"></span>
+                        <span class="board-cat__ear board-cat__ear--right"></span>
+                        <span class="board-cat__head">
+                          <span class="board-cat__eye board-cat__eye--left"></span>
+                          <span class="board-cat__eye board-cat__eye--right"></span>
+                          <span class="board-cat__muzzle"></span>
+                          <span class="board-cat__nose"></span>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="armor-meter" aria-hidden="true">
+                      <span class="armor-pip is-active"></span>
+                      <span class="armor-pip is-active"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="capture-area" data-capture-area hidden aria-label="摄像头捕捉区">
+              <p class="capture-area__title">摄像头捕捉 · 对准格子拍击老鼠</p>
+              <div class="capture-grid" data-capture-grid>
+                <video class="capture-video" data-capture-video playsinline muted></video>
+                <canvas class="capture-overlay" data-capture-overlay></canvas>
+                <div class="capture-cells" data-capture-cells aria-hidden="true">
+                  <span class="capture-cell" data-capture-cell="0"></span>
+                  <span class="capture-cell" data-capture-cell="1"></span>
+                  <span class="capture-cell" data-capture-cell="2"></span>
+                  <span class="capture-cell" data-capture-cell="3"></span>
+                  <span class="capture-cell" data-capture-cell="4"></span>
+                  <span class="capture-cell" data-capture-cell="5"></span>
+                  <span class="capture-cell" data-capture-cell="6"></span>
+                  <span class="capture-cell" data-capture-cell="7"></span>
+                  <span class="capture-cell" data-capture-cell="8"></span>
+                </div>
+              </div>
+              <p class="capture-area__hint" data-capture-hint>切到摄像头模式后开始捕捉，把手挥到亮起的格子即可命中。</p>
+            </section>
+
+            <section class="result-overlay" data-result-overlay hidden aria-live="polite">
+              <article class="result-card" data-result-card tabindex="-1">
+                <p class="result-card__kicker" data-result-kicker></p>
+                <img class="result-card__mascot" data-result-mascot alt="" />
+                <h2 data-result-title></h2>
+                <p data-result-copy></p>
+                <div class="result-card__stats" aria-label="本轮结算">
+                  <span data-result-progress></span>
+                  <span data-result-fish></span>
+                  <span data-result-combo></span>
+                </div>
+                <div class="result-card__actions">
+                  <button class="cta-button cta-button--primary result-button" type="button" data-result-primary></button>
+                  <button class="cta-button cta-button--secondary result-button" type="button" data-result-home>
+                    返回首页
+                  </button>
+                </div>
+              </article>
+            </section>
+          </section>
+        </div>
+
+        <section class="mode-dock" aria-label="模式选择">
+          <p class="mode-dock__title">控制模式</p>
+          <div class="mode-toggle" role="tablist" aria-label="模式切换">
+            <button
+              class="mode-option is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-mode="pointer"
+            >
+              <span class="mode-option__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="presentation">
+                  <path
+                    d="M5 4v13l4.2-4.2 2.6 5.2 2.2-1-2.6-5.2H18L5 4Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </span>
+              <span>指针模式</span>
+            </button>
+
+            <button
+              class="mode-option"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-mode="camera"
+            >
+              <span class="mode-option__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="presentation">
+                  <path
+                    d="M4 8.5A2.5 2.5 0 0 1 6.5 6h2.2l1.3-1.7h4l1.3 1.7h2.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z"
+                    fill="currentColor"
+                  />
+                  <circle cx="12" cy="12.5" r="3.2" fill="#effff5" />
+                </svg>
+              </span>
+              <span>摄像头模式</span>
+            </button>
+          </div>
+
+          <p class="mode-hint" data-mode-text>当前为指针模式，适合鼠标和触屏直接游玩。</p>
+
+          <section class="camera-panel" data-camera-panel hidden aria-live="polite">
+            <div class="camera-toolbar">
+              <div class="tracking-toggle" role="tablist" aria-label="手部识别范围">
+                <button
+                  class="tracking-option is-active"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-tracking-mode="hand"
+                >
+                  仅识别手部
+                </button>
+                <button
+                  class="tracking-option"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-tracking-mode="arm"
+                >
+                  手部 + 小臂
+                </button>
+              </div>
+              <button class="camera-badge" type="button" data-calibration-badge disabled>等待校准</button>
+            </div>
+
+            <div class="camera-calibration">
+              <p class="camera-calibration__title">自动校准</p>
+              <p class="camera-calibration__step" data-calibration-text>
+                点击控制模式后会先锁定地洞布局，再建立手部挥击范围。
+              </p>
+              <div class="camera-calibration__steps" aria-hidden="true">
+                <span class="camera-step-dot is-active" data-calibration-step="board"></span>
+                <span class="camera-step-dot" data-calibration-step="sweep"></span>
+                <span class="camera-step-dot" data-calibration-step="ready"></span>
+              </div>
+            </div>
+
+            <div class="camera-stage">
+              <video class="camera-video" data-camera-video playsinline muted></video>
+              <canvas class="camera-overlay" data-camera-overlay></canvas>
+              <div class="camera-status">
+                <span class="camera-chip" data-camera-status>摄像头待启动</span>
+                <span class="camera-chip" data-camera-hands>手部: 未检测</span>
+                <span class="camera-chip" data-camera-arms>小臂: 未检测</span>
+              </div>
+            </div>
+            <p class="camera-tip" data-camera-tip>切到控制模式后，会打开摄像头并进入挥掌校准。</p>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.vite/
+.idea/
+.codex-artifacts/
+artifacts/
+output/
+
+.DS_Store
+**/.DS_Store
+__MACOSX/
+
+*.log
+*.tmp
+*.zip
